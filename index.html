@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-weather="default">
+
+<div class="top-bar">
+  <h1>Weather Dashboard</h1>
+  <div class="controls">
+    <button class="icon-btn unit-toggle" id="unitToggle" title="Switch units">°C</button>
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</div>
+
+<div class="search-bar">
+  <div class="search-input-wrap">
+    <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off">
+    <div class="suggestions" id="suggestions"></div>
+  </div>
+  <button id="searchBtn">🔍</button>
+</div>
+
+<button class="location-btn" id="locationBtn">📍 Use My Location</button>
+
+<div class="status" id="status"></div>
+
+<div class="card" id="weatherCard">
+
+  <div id="emptyState" class="empty-state">
+    <span class="icon">🌤</span>
+    <p>Search for a city to view weather information</p>
+  </div>
+
+  <div id="weatherContent" style="display:none;">
+    <div class="city-name" id="cityName">--</div>
+    <div class="updated" id="updated">--</div>
+
+    <div class="hero">
+      <div class="weather-icon" id="weatherIcon">--</div>
+      <div class="temp-value" id="temp">--°</div>
+      <div class="condition" id="condition">--</div>
+    </div>
+
+    <div class="details">
+      <div class="detail-item"><span class="emoji">💧</span><div>Humidity<strong id="humidity">--%</strong></div></div>
+      <div class="detail-item"><span class="emoji">🌬</span><div>Wind<strong id="wind">-- km/h</strong></div></div>
+      <div class="detail-item"><span class="emoji">🌡</span><div>Feels Like<strong id="feelsLike">--°</strong></div></div>
+      <div class="detail-item"><span class="emoji">📊</span><div>Range<strong id="range">-- / --</strong></div></div>
+    </div>
+
+    <div class="sun-times">
+      <div class="sun-item"><span class="emoji">🌅</span>Sunrise<strong id="sunrise">--:--</strong></div>
+      <div class="sun-item"><span class="emoji">🌇</span>Sunset<strong id="sunset">--:--</strong></div>
+    </div>
+
+    <div class="forecast" id="forecast"></div>
+  </div>
+
+</div>
+
+<div class="history" id="historyContainer" style="display:none;">
+  Recent searches:
+  <div class="history-list" id="historyList"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
